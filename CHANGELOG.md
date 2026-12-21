@@ -4,6 +4,28 @@ All notable changes to this project are listed below in simple plain English, fr
 
 ---
 
+## Version 1.3.0
+**Date:** 2026-12-18
+
+### Changes
+- **Limits on Public Complaint Filing:** Each device can file up to 20 complaints and run up to 5 multi-image scans every 10 minutes, with an overall cap for everyone together. Going over the limit shows a "please wait N minutes" message. The numbers can be changed in `.env`.
+- **Visitor Address for Limits:** The frontend proxy now passes each visitor's address to the backend, so every user gets their own limit.
+- **Admin Case List Fix:** The case list for admins and departments loads again (it returned "405 Method Not Allowed" because the trailing slash was dropped).
+- **Lower Memory Use:** The 7 SigLIP AI models now share their identical layers instead of each keeping a copy. This saves about 1.2 GB of RAM (peak about 3.0 GB instead of 4.2 GB), with exactly the same results.
+- **Optional Quick Screening:** Added an optional check that can skip a SigLIP model when it is sure the answer is "no". It is currently switched off for every model because it missed real hazards in testing, so every check still runs in full.
+
+---
+
+## Version 1.2.0
+**Date:** 2026-12-17
+
+### Changes
+- **New Look:** Replaced the side menu with a top menu and redesigned the AI Photo Scan page into three columns. Removed the Pune / PMC text.
+- **Better Mobile Layout:** On phones, the whole upload box and the scan button now fit on the first screen.
+- **Area Covered:** Results show how much of the photo the hazard covers, and fall back to the AI confidence when the area cannot be measured.
+
+---
+
 ## Version 1.1.0
 **Date:** 2026-12-08
 
