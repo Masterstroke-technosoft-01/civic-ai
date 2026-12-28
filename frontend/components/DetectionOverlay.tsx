@@ -2,7 +2,6 @@
 
 import React, { useMemo, useState } from "react";
 import { Eye, EyeOff, Crosshair } from "lucide-react";
-import { boxCoverage } from "../lib/coverage";
 
 /**
  * A detection box as returned by the backend in `bounding_boxes`.
@@ -144,8 +143,7 @@ export default function DetectionOverlay({
               const isHovered = hovered === i;
               const dimmed = hovered !== null && !isHovered;
               const showLabel = !compact && (isZone || labelAll || isHovered);
-              const area = compact ? null : boxCoverage(b);
-              const text = area ? `${b.label}: ${area.toLowerCase()} of photo` : b.label;
+              const text = compact ? b.label : `${b.label} detected`;
               // Put the label inside the box when the box touches the top edge.
               const labelInside = y1 < 0.06;
 
